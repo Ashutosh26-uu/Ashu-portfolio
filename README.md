@@ -1,6 +1,6 @@
 # Ashutosh Mishra — Portfolio
 
-Personal website of **Ashutosh Mishra** — Founder & CEO of ReasonateAI, Sehatra and EduTech.
+Personal website of **Ashutosh Mishra** — Founder & CEO of ReasonateAI, Sehatra and RankLao.
 
 Pure HTML / CSS / JavaScript — no build step, no dependencies.
 
@@ -8,7 +8,7 @@ Pure HTML / CSS / JavaScript — no build step, no dependencies.
 
 - Hero with positioning, credentials and profile card
 - Key figures
-- Ventures — ReasonateAI, Sehatra and EduTech (tabbed detail view)
+- Ventures — ReasonateAI, Sehatra and RankLao (tabbed detail view)
 - Technology — the Dual-Twin Architecture with a live engine log
 - Selected work (filterable), track record, about, experience and expertise
 - Contact

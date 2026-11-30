@@ -754,7 +754,7 @@
       "URL:https://ashutosh26-uu.github.io/Ashu-portfolio/",
       `X-SOCIALPROFILE;TYPE=linkedin:${D.linkedin}`,
       "ADR;TYPE=WORK:;;;Prayagraj;Uttar Pradesh;;India",
-      "NOTE:Founder & CEO — ReasonateAI · Sehatra · EduTech",
+      "NOTE:Founder & CEO — ReasonateAI · Sehatra · RankLao",
       "END:VCARD"
     ].join("\r\n");
     const url = URL.createObjectURL(new Blob([card], { type: "text/vcard" }));
@@ -771,7 +771,7 @@
     help: () => ["about", "ventures", "experience", "awards", "stack", "contact", "clear", "exit"]
       .map((c) => `<span class="v">${c}</span>`).join("  "),
     about: () => `Ashutosh Mishra — entrepreneur and systems engineer.
-Founder & CEO of ReasonateAI (also CTO), Sehatra and EduTech.
+Founder & CEO of ReasonateAI (also CTO), Sehatra and RankLao.
 Incubated at TBIF – IIT Ropar · enterprise pilots with Samsung R&D and Tata Elxsi.`,
     ventures: () => D.ventures.map((v) => `<span class="c">▸</span> ${esc(v.name).padEnd(13)}<span class="d">${esc(v.role)} — ${esc(v.sector)}</span>`).join("\n"),
     experience: () => D.experience.map((x) => `<span class="c">▸</span> ${esc(x.role)} <span class="d">· ${esc(x.org)}</span>`).join("\n"),

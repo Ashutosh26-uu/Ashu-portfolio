@@ -78,22 +78,26 @@ window.PORTFOLIO = {
       metrics: [["8", "Portals"], ["1", "Pilot district"], ["Web + Android", "Platforms"]]
     },
     {
-      id: "edutech",
-      name: "EduTech",
-      legal: "EduTech",
-      mark: "E",
+      id: "ranklao",
+      name: "RankLao",
+      legal: "Built by ReasonateAI Private Limited",
+      mark: "RL",
       color: "#8B5CF6",
-      sector: "Ed-tech · Test preparation",
+      sector: "Ed-tech · Exam preparation",
       role: "Founder & CEO",
       since: "",
-      stage: "Early stage",
-      summary: "An ed-tech company focused on test preparation — helping students prepare for their exams with structured, technology-led learning.",
+      stage: "Live",
+      summary: "Study less, remember more. RankLao gives India's exam aspirants free practice that adapts to what they get wrong — and turns long lectures into short notes, quizzes and a daily revision plan.",
       highlights: [
-        "Ed-tech company built around test preparation",
-        "Technology-first approach to how students prepare and practise",
-        "Led alongside ReasonateAI and Sehatra"
+        "1 lakh+ practice questions across 158 exams — SSC, Banking, Railways, UPSC, State PSC, Teaching, Defence, JEE and NEET",
+        "An explanation after every answer; weak topics are tracked and come back until they are fixed",
+        "Timed mock tests in the real exam pattern, with a free all-India mock every Sunday",
+        "Turns YouTube lectures into chapters, notes and quizzes, with spaced-repetition revision",
+        "Free to study with no sign-up — ₹19 packs only when the exam is close"
       ],
-      metrics: [["Test prep", "Focus"], ["Ed-tech", "Sector"], ["Early", "Stage"]]
+      metrics: [["1 lakh+", "Practice questions"], ["158", "Exams covered"], ["Free", "No sign-up needed"]],
+      link: "https://ranklao.com",
+      linkLabel: "Visit ranklao.com"
     }
   ],
 
@@ -131,7 +135,7 @@ window.PORTFOLIO = {
   experience: [
     { role: "Founder, CEO & CTO", org: "ReasonateAI Private Limited", period: "Mar 2026 — Present", desc: "Lead company strategy, enterprise partnerships and the core engineering of the Autonomous AI CTO and Dual-Twin Architecture." },
     { role: "Founder & CEO", org: "Sehatra · Nexus Healthcare", period: "Present", desc: "Building a connected public-health platform for India, from product design to a district-level pilot." },
-    { role: "Founder & CEO", org: "EduTech", period: "Present", desc: "Building an ed-tech company focused on test preparation." },
+    { role: "Founder & CEO", org: "RankLao", period: "Present", desc: "Building free, adaptive exam practice for India's one-day exams — 1 lakh+ questions across 158 exams." },
     { role: "Founding Member & CTO", org: "Curelex Healthtech Pvt. Ltd.", period: "", desc: "Owned end-to-end backend architecture for the patient platform and the administrative suite." },
     { role: "Full-Stack Engineer", org: "Cashcry", period: "", desc: "Engineered scalable full-stack applications under senior engineering mentorship." },
     { role: "Backend Developer", org: "Prodesk IT", period: "", desc: "Built backend services and database logic for production systems." }
@@ -188,6 +192,7 @@ window.PORTFOLIO = {
     { title: "AETHER", org: "Intelligent mobility", desc: "AI, IoT, drones and NavIC satellite communication for real-time fleet monitoring and safety.", tags: ["Python", "React", "IoT"], cat: ["ai", "defence"] },
     { title: "Curelex", org: "Health-tech · CTO", desc: "Patient platform and administrative portal for doctors, patients, revenue and analytics.", tags: ["TypeScript", "Node.js", "MySQL"], cat: ["health"], live: "https://curelex.in", liveLabel: "curelex.in" },
     { title: "ChayBot", org: "Applied AI", desc: "Multi-model assistant with web search, multimodal input, memory and a plugin architecture.", tags: ["Python", "FastAPI"], cat: ["ai"] },
+    { title: "RankLao", org: "RankLao · Ed-tech", desc: "Adaptive exam practice for 158 exams — 1 lakh+ questions with explanations, weak-topic tracking and timed mocks.", tags: ["Adaptive learning", "Spaced repetition", "Mock tests"], cat: ["edu", "ai"], live: "https://ranklao.com", liveLabel: "ranklao.com" },
     { title: "UU-10 Bus Attendance", org: "United University · Campus", desc: "Campus transport attendance with daily PINs and phone check-in.", tags: ["React", "Express"], cat: ["edu"], live: "https://client-ghwf.vercel.app" }
   ],
 
