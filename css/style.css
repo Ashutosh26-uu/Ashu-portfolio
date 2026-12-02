@@ -668,7 +668,7 @@ html.drawer-open, html.drawer-open body { overflow: hidden; }
 .now__head .kicker { margin: 0; font-size: 0.8rem; }
 .now__head .kicker .status-dot { width: 7px; height: 7px; }
 .now__updated { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
-.now__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.now__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
 .now__card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 230px; padding: 26px; }
 .now__card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) 0.2s; }
 .now__card.in::before { transform: scaleX(1); }
@@ -704,7 +704,7 @@ html.drawer-open, html.drawer-open body { overflow: hidden; }
 .press__cta span { display: inline-block; transition: transform 0.25s var(--ease); }
 .press:hover .press__cta span { transform: translate(3px, -3px); }
 
-@media (max-width: 1080px) { .now__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1080px) { .now__grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 @media (max-width: 560px) {
   /* Phone: swipeable, self-advancing row */
   .now__grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none;
