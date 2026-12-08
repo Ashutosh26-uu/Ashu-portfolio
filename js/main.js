@@ -513,9 +513,12 @@
   // Footer wordmark: fit to the container width, rise in when visible
   const wordmark = $("#wordmark");
   const fitWordmark = () => {
+    // Scale the two words up or down so together they span the container exactly
     wordmark.style.fontSize = "";
-    const avail = wordmark.clientWidth, need = wordmark.scrollWidth;
-    if (need > avail) wordmark.style.fontSize = parseFloat(getComputedStyle(wordmark).fontSize) * (avail / need) * 0.98 + "px";
+    const first = wordmark.firstElementChild, last = wordmark.lastElementChild;
+    const need = last.getBoundingClientRect().right - first.getBoundingClientRect().left;
+    const avail = wordmark.clientWidth;
+    if (need > 0) wordmark.style.fontSize = parseFloat(getComputedStyle(wordmark).fontSize) * (avail / need) * 0.99 + "px";
   };
   fitWordmark();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWordmark);
@@ -541,7 +544,7 @@
 
   // Profile card: jump straight to a venture
   $("#profileVentures").innerHTML = '<span class="profile__ventures-label">Ventures</span>' + D.ventures.map((v, i) =>
-    `<button type="button" class="pv" data-i="${i}" style="--c:${v.color}" aria-label="Open ${esc(v.name)}"><i>${esc(v.mark)}</i><span>${esc(v.name)}</span></button>`).join("");
+    `<button type="button" class="pv" data-i="${i}" style="--c:${v.color}" title="Open ${esc(v.name)}"><i aria-hidden="true">${esc(v.mark)}</i><span>${esc(v.name)}</span></button>`).join("");
   $("#profileVentures").addEventListener("click", (e) => {
     const b = e.target.closest(".pv");
     if (!b) return;
@@ -704,6 +707,7 @@
     drawerReturn = document.activeElement;
     drawer.classList.add("open");
     drawer.setAttribute("aria-hidden", "false");
+    drawer.inert = false;
     document.documentElement.classList.add("drawer-open");
     drawerPanel.scrollTop = 0;
     setTimeout(() => drawerPanel.focus(), 60);
@@ -712,6 +716,7 @@
     if (!drawer.classList.contains("open")) return;
     drawer.classList.remove("open");
     drawer.setAttribute("aria-hidden", "true");
+    drawer.inert = true;
     document.documentElement.classList.remove("drawer-open");
     if (drawerReturn) drawerReturn.focus();
   };
@@ -784,6 +789,7 @@ Incubated at TBIF – IIT Ropar · enterprise pilots with Samsung R&D and Tata E
   const toggleTerm = (show) => {
     term.classList.toggle("open", show);
     term.setAttribute("aria-hidden", String(!show));
+    term.inert = !show;
     if (show) {
       if (!body.childNodes.length) print(`<span class="c">ashutosh@reasonate</span> <span class="d">— type</span> <span class="v">help</span>`);
       setTimeout(() => input.focus(), 50);

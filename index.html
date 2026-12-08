@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=39" />
+  <link rel="stylesheet" href="css/style.css?v=41" />
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     // Intro only runs with JS and full motion; the short variant is used on repeat visits in a session
@@ -109,8 +109,8 @@
   <!-- Navigation -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="brand" aria-label="Ashutosh Mishra — home">
-        <span class="brand__mark">AM</span>
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">AM</span>
         <span class="brand__name">Ashutosh Mishra</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -409,7 +409,7 @@
   </footer>
 
   <!-- Case study drawer -->
-  <div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer" id="drawer" aria-hidden="true" inert>
     <div class="drawer__backdrop" data-close></div>
     <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
       <button class="icon-btn drawer__close" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -418,7 +418,7 @@
   </div>
 
   <!-- Console (keyboard: /) -->
-  <div class="term" id="term" aria-hidden="true">
+  <div class="term" id="term" aria-hidden="true" inert>
     <div class="term__win" role="dialog" aria-label="Console">
       <div class="term__bar"><i></i><i></i><i></i><span>ashutosh@reasonate:~</span><button id="termClose" aria-label="Close console">✕</button></div>
       <div class="term__body" id="termBody"></div>
@@ -426,7 +426,7 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=39"></script>
-  <script src="js/main.js?v=39"></script>
+  <script src="js/data.js?v=41"></script>
+  <script src="js/main.js?v=41"></script>
 </body>
 </html>
