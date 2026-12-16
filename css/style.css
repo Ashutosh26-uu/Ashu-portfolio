@@ -121,8 +121,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .nav.scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-color: var(--line); }
 .nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -0.01em; }
-.brand__mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em;
-  background: var(--text); color: var(--bg); }
+.brand__mark { width: 46px; height: 33px; flex: none; overflow: visible; }
+.brand__twin { fill: var(--gold); transition: transform 0.4s var(--ease); }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a { padding: 8px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500; color: var(--muted); transition: color 0.2s, background 0.2s; }
 .nav__links a:hover { color: var(--text); }
@@ -539,8 +539,8 @@ kbd { font-family: var(--mono); font-size: 0.75rem; padding: 2px 7px; border-rad
 .award:hover .award__no { transform: translateX(-4px); }
 .cap__icon { transition: transform 0.4s var(--ease), background 0.3s; }
 .cap:hover .cap__icon { transform: rotate(-8deg) scale(1.08); }
-.brand__mark { transition: transform 0.4s var(--ease); }
-.brand:hover .brand__mark { transform: rotate(-6deg); }
+/* On hover the second peak steps out from behind the first */
+.brand:hover .brand__twin { transform: translateX(3px); }
 .btn--primary { will-change: transform; }
 
 @media (hover: none) {
