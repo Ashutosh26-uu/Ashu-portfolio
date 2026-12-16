@@ -8,7 +8,7 @@ window.PORTFOLIO = {
   nowUpdated: "December 2026",
   now: [
     { tag: "Building", title: "ReasonateAI v0.0.2", desc: "Dual-Twin is live — every build is tested and repaired in its own sandbox before release.", color: "#3E7BFA" },
-    { tag: "Piloting", title: "Samsung R&D · Tata Elxsi", desc: "Running enterprise pilots on automated cloud deployment and autonomous DevOps validation.", color: "#D2B37A" },
+    { tag: "Piloting", title: "Samsung R&D and Tata Elxsi", desc: "Running enterprise pilots on automated cloud deployment and autonomous DevOps validation.", color: "#D2B37A" },
     { tag: "Scaling", title: "Sehatra in Barabanki", desc: "Taking the connected health network through its first district pilot in Uttar Pradesh.", color: "#14A37F" },
     { tag: "Growing", title: "RankLao", desc: "Free, adaptive exam practice — 1 lakh+ questions across 162 exams, with a free all-India mock every Sunday.", color: "#8B5CF6" },
     { tag: "Next", title: "The virtual CTO", desc: "Security checks, cloud-cost control and server setup handled by AI — planned for Q1 2027.", color: "#F59E0B" }

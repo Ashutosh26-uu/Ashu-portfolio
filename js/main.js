@@ -248,11 +248,10 @@
   // Now
   $("#nowUpdated").textContent = D.nowUpdated;
   $("#nowGrid").innerHTML = D.now.map((n, i) => `
-    <article class="card now__card spot reveal" style="--c:${n.color}">
+    <article class="now__card reveal" style="--c:${n.color}">
       <span class="now__tag">${esc(n.tag)}</span>
       <h3>${esc(n.title)}</h3>
       <p>${esc(n.desc)}</p>
-      <span class="now__index" aria-hidden="true">0${i + 1}</span>
     </article>`).join("");
 
   // About
@@ -270,7 +269,8 @@
   $("#stack").innerHTML = D.stack.map((t) => `<span>${esc(t)}</span>`).join("");
 
   // Contact
-  $("#contactLinks").innerHTML = D.contact.map((c) => `
+  // The email already has its own button beside this list
+  $("#contactLinks").innerHTML = D.contact.filter((c) => c.label !== "Email").map((c) => `
     <li><a href="${c.href}"${ext(c.href)}>
       <span><small>${esc(c.label)}</small><strong>${esc(c.value)}</strong></span>
       <span class="arr" aria-hidden="true">↗</span>
@@ -409,7 +409,7 @@
   $$(".hero__title, .section__head h2, .contact__title").forEach(splitWords);
 
   // Spotlight on static cards too
-  $$(".backers, .about__side .panel, .expertise__col").forEach((el) => el.classList.add("spot"));
+  $$(".backers, .about__side .panel").forEach((el) => el.classList.add("spot"));
   document.addEventListener("pointermove", (e) => {
     const el = e.target.closest(".spot");
     if (!el) return;
@@ -642,7 +642,7 @@
     const centerIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("is-centered", e.isIntersecting));
     }, { rootMargin: "-42% 0px -42% 0px" });
-    $$(".project, .cap, .now__card, .award, .expertise__col, .about__side .panel").forEach((c) => centerIO.observe(c));
+    $$(".project, .cap, .award, .about__side .panel").forEach((c) => centerIO.observe(c));
   }
 
   /* ---------- Case study drawer ---------- */
