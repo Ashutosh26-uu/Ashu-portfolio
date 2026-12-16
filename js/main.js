@@ -51,6 +51,48 @@
     requestAnimationFrame(step);
   };
 
+  // Screens load lazily at first; once the page has settled the rest are fetched so switching is instant
+  let shotsReady = false;
+  const loadShots = () => {
+    shotsReady = true;
+    D.ventures.forEach((v) => {
+      const im = new Image();
+      im.sizes = "(max-width: 1080px) 90vw, 660px";
+      im.srcset = `assets/products/${v.shot}-720.webp 720w, assets/products/${v.shot}-1280.webp 1280w`;
+    });
+  };
+  const ventureHTML = (v) => `
+      <article class="card vpanel" style="--c:${v.color}">
+        <span class="vpanel__timer" aria-hidden="true"></span>
+        <div class="vpanel__main">
+          <div class="vpanel__copy">
+            <p class="vpanel__sector">${esc(v.sector)}</p>
+            <h3>${esc(v.name)}</h3>
+            <p class="vpanel__legal">${esc(v.role)} · ${esc(v.stage)}</p>
+            <p class="vpanel__summary">${esc(v.summary)}</p>
+            <ul class="vpanel__list">${v.highlights.slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+            ${v.link ? `<a class="vpanel__link" href="${v.link}"${ext(v.link)}>${esc(v.linkLabel)} <span aria-hidden="true">↗</span></a>` : ""}
+          </div>
+          <div class="vpanel__shot">
+            <img src="assets/products/${v.shot}-1280.webp" srcset="assets/products/${v.shot}-720.webp 720w, assets/products/${v.shot}-1280.webp 1280w"
+                 sizes="(max-width: 1080px) 90vw, 660px" width="1280" height="801" alt="${esc(v.shotAlt)}" loading="${shotsReady ? "eager" : "lazy"}" />
+          </div>
+        </div>
+        <div class="vpanel__metrics">${v.metrics.map(([n, l]) => `<div><b>${esc(n)}</b><small>${esc(l)}</small></div>`).join("")}</div>
+      </article>`;
+
+  // Reserve the tallest panel's height so autoplay never moves the page below it
+  const reserveHeight = () => {
+    const sizer = document.createElement("div");
+    sizer.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:${panel.clientWidth}px`;
+    sizer.setAttribute("aria-hidden", "true");
+    panel.append(sizer);
+    let max = 0;
+    D.ventures.forEach((v) => { sizer.innerHTML = ventureHTML(v); max = Math.max(max, sizer.offsetHeight); });
+    sizer.remove();
+    panel.style.minHeight = max + "px";
+  };
+
   let current = 0;
   const showVenture = (i, dir) => {
     // Slide in from the side we are moving towards
@@ -68,34 +110,17 @@
     $("#ventureNo").textContent = String(i + 1).padStart(2, "0");
     panel.setAttribute("aria-labelledby", `tab-${v.id}`);
     panel.style.setProperty("--dx", `${dir * 28}px`);
-    panel.innerHTML = `
-      <article class="card vpanel spot" style="--c:${v.color}">
-        <span class="vpanel__watermark" aria-hidden="true">${esc(v.mark)}</span>
-        <span class="vpanel__timer" aria-hidden="true"></span>
-        <div class="vpanel__top">
-          <div>
-            <p class="vpanel__sector">${esc(v.sector)}</p>
-            <h3>${esc(v.name)}</h3>
-            <p class="vpanel__legal">${esc(v.legal)}${v.since ? ` · ${esc(v.since)}` : ""}</p>
-          </div>
-          <div class="vpanel__badges">
-            <span class="badge">${esc(v.role)}</span>
-            <span class="badge badge--live"><span class="status-dot"></span>${esc(v.stage)}</span>
-          </div>
-        </div>
-        <p class="vpanel__summary">${esc(v.summary)}</p>
-        <div class="vpanel__grid">
-          <ul class="vpanel__list">${v.highlights.map((h, j) => `<li style="--i:${j}">${esc(h)}</li>`).join("")}</ul>
-          <div class="vpanel__metrics">${v.metrics.map(([n, l], j) => `<div style="--i:${j}"><b>${esc(n)}</b><small>${esc(l)}</small></div>`).join("")}</div>
-        </div>
-        ${v.milestones ? `<ol class="milestones" aria-label="Milestones" style="--done:${(Math.max(0, v.milestones.findIndex((m) => m[2] === "now")) / v.milestones.length) * 100}%">${v.milestones.map(([when, what, state], j) => `
-          <li class="milestone is-${state}" style="--i:${j}"><span class="milestone__dot"></span><b>${esc(when)}</b><small>${esc(what)}</small></li>`).join("")}</ol>` : ""}
-        ${v.link ? `<a class="vpanel__link" href="${v.link}"${ext(v.link)}>${esc(v.linkLabel)} <span aria-hidden="true">↗</span></a>` : ""}
-      </article>`;
+    panel.innerHTML = ventureHTML(v);
     $$(".vpanel__metrics b", panel).forEach(countMetric);
   };
   const step = (dir) => showVenture((current + dir + D.ventures.length) % D.ventures.length, dir);
   showVenture(0);
+  reserveHeight();
+  addEventListener("resize", reserveHeight);
+  new IntersectionObserver((entries, o) => {
+    if (entries.some((e) => e.isIntersecting)) { o.disconnect(); loadShots(); showVenture(current); }
+  }, { rootMargin: "800px 0px" }).observe(venturesEl);
+  if (document.fonts) document.fonts.ready.then(reserveHeight);
 
   // Autoplay: the active tab's progress bar is the timer; it pauses on hover,
   // keyboard focus, when off-screen, or when the visitor turns it off.
@@ -163,23 +188,28 @@
 
   // Work
   $("#filters").innerHTML = D.filters.map((f, i) => `<button class="${i === 0 ? "active" : ""}" data-filter="${f.id}" aria-pressed="${i === 0}">${esc(f.label)}</button>`).join("");
-  $("#projects").innerHTML = D.projects.map((p) => `
-    <article class="card project spot reveal" data-cat="${p.cat.join(" ")}">
-      <div class="project__head">
-        <span class="project__icon" aria-hidden="true">${ICONS[CAT_ICON[p.cat[0]]] || ICONS.nodes}</span>
-        <span class="project__org">${esc(p.org)}</span>
-      </div>
-      <h3>${p.live ? `<a class="project__stretch" href="${p.live}"${ext(p.live)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-      <p>${esc(p.desc)}</p>
-      <div class="project__foot">
-        <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+  const projectTitle = (p) => `<h3>${p.live ? `<a class="project__stretch" href="${p.live}"${ext(p.live)}>${esc(p.title)}</a>` : esc(p.title)}</h3>`;
+  const projectLinks = (p) => `
         <div class="project__links">
           ${p.live ? `<a href="${p.live}"${ext(p.live)}>${esc(p.liveLabel || "Live")} ↗</a>` : ""}
-          ${p.repo ? `<a href="${ghUrl(p.repo)}"${ext(ghUrl(p.repo))}>Source ↗</a>` : ""}
           ${p.case ? `<button type="button" class="case-btn" data-case="${D.projects.indexOf(p)}">Case study <span aria-hidden="true">→</span></button>` : ""}
-          ${!p.live && !p.repo && !p.case ? `<span class="nda">Proprietary</span>` : ""}
-        </div>
+          ${!p.live && !p.case ? `<span class="nda">Proprietary</span>` : ""}
+        </div>`;
+  $("#features").innerHTML = D.projects.filter((p) => p.shot).map((p) => `
+    <article class="project feature reveal" data-cat="${p.cat.join(" ")}" style="--c:${p.color}">
+      <div class="feature__copy">
+        <span class="project__org">${esc(p.org)}</span>
+        ${projectTitle(p)}
+        <p>${esc(p.desc)}</p>
+        ${projectLinks(p)}
       </div>
+      <div class="feature__phone"><img src="assets/products/${p.shot}-phone.webp" width="520" height="933" alt="${esc(p.title)} on a phone" loading="lazy" decoding="async" /></div>
+    </article>`).join("");
+  $("#projects").innerHTML = D.projects.filter((p) => !p.shot).map((p) => `
+    <article class="project row reveal" data-cat="${p.cat.join(" ")}">
+      <div>${projectTitle(p)}<span class="project__org">${esc(p.org)}</span></div>
+      <p>${esc(p.desc)}</p>
+      ${projectLinks(p)}
     </article>`).join("");
   $("#filters").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
@@ -191,6 +221,7 @@
       p.classList.toggle("hide", !show);
       if (show) p.classList.add("in");
     });
+    $("#rowsTitle").hidden = !$("#projects .project:not(.hide)");
   });
 
   // Track record
@@ -477,39 +508,6 @@
     if (lit >= stWords.length) statement.closest(".statement").classList.add("signed");
   };
 
-  // Ghost numerals behind section headings
-  const heads = $$(".section__head").map((h) => {
-    const num = ($(".kicker", h)?.textContent.match(/^\d+/) || [""])[0];
-    if (!num) return null;
-    const g = document.createElement("span");
-    g.className = "ghost-num"; g.setAttribute("aria-hidden", "true"); g.textContent = num;
-    h.prepend(g);
-    return g;
-  }).filter(Boolean);
-  const paintGhosts = () => {
-    if (reduced) return;
-    heads.forEach((g) => {
-      const r = g.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      g.style.setProperty("--gy", ((r.top - innerHeight * 0.5) * 0.14).toFixed(1) + "px");
-    });
-  };
-
-  // Kicker labels decode from random glyphs when they appear
-  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/%&*";
-  const decode = (el) => {
-    if (reduced || el.dataset.decoded) return;
-    el.dataset.decoded = "1";
-    const final = el.textContent, t0 = performance.now(), dur = 700;
-    const step = (now) => {
-      const p = Math.min(1, Math.max(0, (now - t0) / dur));
-      const upto = Math.floor(p * final.length);
-      el.textContent = [...final].map((ch, i) => (i < upto || /[\s—·&]/.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
-      if (p < 1) requestAnimationFrame(step); else el.textContent = final;
-    };
-    requestAnimationFrame(step);
-  };
-
   // Footer wordmark: fit to the container width, rise in when visible
   const wordmark = $("#wordmark");
   const fitWordmark = () => {
@@ -561,8 +559,6 @@
       const sibs = $$(":scope > .reveal", el.parentElement);
       el.style.transitionDelay = Math.min(Math.max(sibs.indexOf(el), 0), 5) * 70 + "ms";
       el.classList.add("in");
-      const k = $(".kicker", el) || (el.classList.contains("kicker") ? el : null);
-      if (k) decode(k);
       io.unobserve(el);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -616,7 +612,6 @@
     $("#progress").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (y < innerHeight * 1.2) $(".hero").style.setProperty("--py", y * 0.25 + "px");
     paintStatement();
-    paintGhosts();
     syncAuto();
     let current = "";
     sections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) current = s.id; });
@@ -720,7 +715,7 @@
     document.documentElement.classList.remove("drawer-open");
     if (drawerReturn) drawerReturn.focus();
   };
-  $("#projects").addEventListener("click", (e) => {
+  $("#work").addEventListener("click", (e) => {
     const b = e.target.closest(".case-btn");
     if (b) { e.preventDefault(); openCase(+b.dataset.case); }
   });

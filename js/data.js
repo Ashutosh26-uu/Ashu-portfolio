@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     { tag: "Building", title: "ReasonateAI v0.0.2", desc: "Dual-Twin is live — every build is tested and repaired in its own sandbox before release.", color: "#3E7BFA" },
     { tag: "Piloting", title: "Samsung R&D · Tata Elxsi", desc: "Running enterprise pilots on automated cloud deployment and autonomous DevOps validation.", color: "#D2B37A" },
     { tag: "Scaling", title: "Sehatra in Barabanki", desc: "Taking the connected health network through its first district pilot in Uttar Pradesh.", color: "#14A37F" },
-    { tag: "Growing", title: "RankLao", desc: "Free, adaptive exam practice — 1 lakh+ questions across 158 exams, with a free all-India mock every Sunday.", color: "#8B5CF6" },
+    { tag: "Growing", title: "RankLao", desc: "Free, adaptive exam practice — 1 lakh+ questions across 162 exams, with a free all-India mock every Sunday.", color: "#8B5CF6" },
     { tag: "Next", title: "The virtual CTO", desc: "Security checks, cloud-cost control and server setup handled by AI — planned for Q1 2027.", color: "#F59E0B" }
   ],
 
@@ -34,6 +34,8 @@ window.PORTFOLIO = {
   ventures: [
     {
       id: "reasonate",
+      shot: "reasonate",
+      shotAlt: "ReasonateAI home page: describe your app and get it built",
       name: "ReasonateAI",
       legal: "ReasonateAI Private Limited",
       mark: "R",
@@ -61,6 +63,8 @@ window.PORTFOLIO = {
     },
     {
       id: "sehatra",
+      shot: "sehatra",
+      shotAlt: "Sehatra home page: verified doctors, health records and medicines",
       name: "Sehatra",
       legal: "Nexus Healthcare",
       mark: "S",
@@ -68,18 +72,20 @@ window.PORTFOLIO = {
       sector: "Health-tech · Public health networks",
       role: "Founder & CEO",
       since: "",
-      stage: "District pilot",
+      stage: "v0.1 live",
       summary: "A connected health network for India. Patients, doctors, hospitals and emergency dispatch run on one shared platform, with Saathi — an AI assistant that guides patients through care.",
       highlights: [
         "8 role-based portals and a dispatch app on a single backend",
         "Live updates across portals with real authentication and access control",
-        "Installable web app and Android app",
+        "v0.1 live in India, in 70+ languages, on web and Android",
         "Pilot district: Barabanki, Uttar Pradesh"
       ],
       metrics: [["8", "Portals"], ["1", "Pilot district"], ["Web + Android", "Platforms"]]
     },
     {
       id: "ranklao",
+      shot: "ranklao",
+      shotAlt: "RankLao home page with a sample question and its explanation",
       name: "RankLao",
       legal: "Built by ReasonateAI Private Limited",
       mark: "RL",
@@ -90,13 +96,13 @@ window.PORTFOLIO = {
       stage: "Live",
       summary: "Study less, remember more. RankLao gives India's exam aspirants free practice that adapts to what they get wrong — and turns long lectures into short notes, quizzes and a daily revision plan.",
       highlights: [
-        "1 lakh+ practice questions across 158 exams — SSC, Banking, Railways, UPSC, State PSC, Teaching, Defence, JEE and NEET",
+        "1 lakh+ practice questions across 162 exams — SSC, Banking, Railways, UPSC, State PSC, Teaching, Defence, JEE and NEET",
         "An explanation after every answer; weak topics are tracked and come back until they are fixed",
         "Timed mock tests in the real exam pattern, with a free all-India mock every Sunday",
         "Turns YouTube lectures into chapters, notes and quizzes, with spaced-repetition revision",
         "Free to study with no sign-up — ₹19 packs only when the exam is close"
       ],
-      metrics: [["1 lakh+", "Practice questions"], ["158", "Exams covered"], ["Free", "No sign-up needed"]],
+      metrics: [["1 lakh+", "Practice questions"], ["162", "Exams covered"], ["Free", "No sign-up needed"]],
       link: "https://ranklao.com",
       linkLabel: "Visit ranklao.com"
     }
@@ -136,7 +142,7 @@ window.PORTFOLIO = {
   experience: [
     { role: "Founder, CEO & CTO", org: "ReasonateAI Private Limited", period: "Mar 2026 — Present", desc: "Lead company strategy, enterprise partnerships and the core engineering of the Autonomous AI CTO and Dual-Twin Architecture." },
     { role: "Founder & CEO", org: "Sehatra · Nexus Healthcare", period: "Present", desc: "Building a connected public-health platform for India, from product design to a district-level pilot." },
-    { role: "Founder & CEO", org: "RankLao", period: "Present", desc: "Building free, adaptive exam practice for India's one-day exams — 1 lakh+ questions across 158 exams." },
+    { role: "Founder & CEO", org: "RankLao", period: "Present", desc: "Building free, adaptive exam practice for India's one-day exams — 1 lakh+ questions across 162 exams." },
     { role: "Founding Member & CTO", org: "Curelex Healthtech Pvt. Ltd.", period: "", desc: "Owned end-to-end backend architecture for the patient platform and the administrative suite." },
     { role: "Full-Stack Engineer", org: "Cashcry", period: "", desc: "Engineered scalable full-stack applications under senior engineering mentorship." },
     { role: "Backend Developer", org: "Prodesk IT", period: "", desc: "Built backend services and database logic for production systems." }
@@ -156,7 +162,7 @@ window.PORTFOLIO = {
     "NVIDIA Inception", "Google for Startups", "PW School of Startups"],
 
   projects: [
-    { title: "Dual-Twin Runtime", org: "ReasonateAI", desc: "Ephemeral simulation mirror that verifies every infrastructure change before it reaches production.", tags: ["LLM agents", "Kubernetes", "Docker"], cat: ["ai", "cloud"], live: "https://www.reasonateai.com",
+    { title: "Dual-Twin Runtime", shot: "reasonate", color: "#3E7BFA", org: "ReasonateAI", desc: "Ephemeral simulation mirror that verifies every infrastructure change before it reaches production.", tags: ["LLM agents", "Kubernetes", "Docker"], cat: ["ai", "cloud"], live: "https://www.reasonateai.com",
       case: {
         problem: "Most production outages come from changes that were never rehearsed against the real application.",
         built: [
@@ -178,7 +184,7 @@ window.PORTFOLIO = {
         ],
         outcome: ["1st Prize — Microsoft Code for Bharat 2.0 (national)"]
       } },
-    { title: "Sehatra Platform", org: "Sehatra", desc: "Eight portals, dispatch and an AI patient assistant on one backend, with web and Android clients.", tags: ["Node.js", "React", "PostgreSQL"], cat: ["health"],
+    { title: "Sehatra Platform", shot: "sehatra", color: "#14A37F", org: "Sehatra", desc: "Eight portals, dispatch and an AI patient assistant on one backend, with web and Android clients.", tags: ["Node.js", "React", "PostgreSQL"], cat: ["health"],
       case: {
         problem: "In a district, patients, doctors, hospitals and ambulances work on disconnected systems — or on paper.",
         built: [
@@ -191,9 +197,9 @@ window.PORTFOLIO = {
       } },
     { title: "Enterprise Pilots", org: "Samsung R&D · Tata Elxsi", desc: "Automated cloud deployment for industrial workloads and autonomous DevOps pipeline validation.", tags: ["DevOps", "Multi-cluster"], cat: ["cloud"] },
     { title: "AETHER", org: "Intelligent mobility", desc: "AI, IoT, drones and NavIC satellite communication for real-time fleet monitoring and safety.", tags: ["Python", "React", "IoT"], cat: ["ai", "defence"] },
-    { title: "Curelex", org: "Health-tech · CTO", desc: "Patient platform and administrative portal for doctors, patients, revenue and analytics.", tags: ["TypeScript", "Node.js", "MySQL"], cat: ["health"], live: "https://curelex.in", liveLabel: "curelex.in" },
+    { title: "Curelex", shot: "curelex", color: "#1D8FD1", org: "Health-tech · CTO", desc: "Patient platform and administrative portal for doctors, patients, revenue and analytics.", tags: ["TypeScript", "Node.js", "MySQL"], cat: ["health"], live: "https://curelex.in", liveLabel: "curelex.in" },
     { title: "ChayBot", org: "Applied AI", desc: "Multi-model assistant with web search, multimodal input, memory and a plugin architecture.", tags: ["Python", "FastAPI"], cat: ["ai"] },
-    { title: "RankLao", org: "RankLao · Ed-tech", desc: "Adaptive exam practice for 158 exams — 1 lakh+ questions with explanations, weak-topic tracking and timed mocks.", tags: ["Adaptive learning", "Spaced repetition", "Mock tests"], cat: ["edu", "ai"], live: "https://ranklao.com", liveLabel: "ranklao.com" },
+    { title: "RankLao", shot: "ranklao", color: "#8B5CF6", org: "RankLao · Ed-tech", desc: "Adaptive exam practice for 162 exams — 1 lakh+ questions with explanations, weak-topic tracking and timed mocks.", tags: ["Adaptive learning", "Spaced repetition", "Mock tests"], cat: ["edu", "ai"], live: "https://ranklao.com", liveLabel: "ranklao.com" },
     { title: "UU-10 Bus Attendance", org: "United University · Campus", desc: "Campus transport attendance with daily PINs and phone check-in.", tags: ["React", "Express"], cat: ["edu"], live: "https://client-ghwf.vercel.app" }
   ],
 
