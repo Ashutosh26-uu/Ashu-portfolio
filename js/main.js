@@ -280,7 +280,7 @@
   /* ---------- Intro ---------- */
   const root = document.documentElement;
   const heroReveal = () => $$(".hero .reveal").forEach((el, i) => {
-    el.style.transitionDelay = (el.classList.contains("profile") ? 150 : 250 + i * 110) + "ms";
+    el.style.transitionDelay = (el.classList.contains("portrait") ? 150 : 250 + i * 110) + "ms";
     el.classList.add("in");
   });
   const intro = () => {
@@ -324,7 +324,7 @@
     // Real progress: fonts, portrait and full page load each count for a third
     const track = (p) => p.catch(() => {}).then(() => { real += 1 / 3; });
     track(document.fonts ? document.fonts.ready : Promise.resolve());
-    const img = $(".profile__photo img");
+    const img = $(".portrait img");
     track(img.decode ? img.decode() : Promise.resolve());
     track(document.readyState === "complete" ? Promise.resolve() : new Promise((r) => addEventListener("load", r, { once: true })));
 
@@ -332,7 +332,6 @@
     const cleanup = () => {
       if (cleaned) return;
       cleaned = true;
-      root.classList.remove("is-morphing");
       requestAnimationFrame(() => root.classList.remove("is-leaving", "intro-quick"));
     };
     const finish = () => {
@@ -348,28 +347,13 @@
       heroReveal();
       setTimeout(cleanup, 2200); // in case animation events never fire (e.g. a backgrounded tab)
 
-      // Fly the portrait into the hero photo when that photo is on screen
-      const photo = $("#introPhoto"), target = $(".hero .profile__photo");
-      const src = photo.getBoundingClientRect(), dst = target.getBoundingClientRect();
-      const visible = dst.width > 0 && dst.top < innerHeight - 80 && dst.bottom > 0;
+      // The intro photo dissolves as the hero portrait rises into place
+      const photo = $("#introPhoto");
       photo.style.animation = "none";
       photo.style.clipPath = "none";
-      if (visible && photo.animate) {
-        root.classList.add("is-morphing");
-        const sx = dst.width / src.width, sy = dst.height / src.height;
-        const dx = dst.left - src.left, dy = dst.top - src.top;
-        const radius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 16;
-        photo.style.transformOrigin = "0 0";
-        photo.animate([
-          { transform: "translate(0, 0) scale(1)", borderRadius: "50%" },
-          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: `${radius / sx}px / ${radius / sy}px` }
-        ], { duration: quick ? 600 : 1150, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "forwards" }).onfinish = cleanup;
-      } else {
-        photo.animate
-          ? photo.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.7)" }],
-              { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }).onfinish = cleanup
-          : cleanup();
-      }
+      if (!photo.animate) return cleanup();
+      photo.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.12)" }],
+        { duration: quick ? 400 : 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }).onfinish = cleanup;
     };
     const tick = (now) => {
       if (done) return;
@@ -427,7 +411,7 @@
   // Spotlight on static cards too
   $$(".backers, .about__side .panel, .expertise__col").forEach((el) => el.classList.add("spot"));
   document.addEventListener("pointermove", (e) => {
-    const el = e.target.closest(".spot, .profile");
+    const el = e.target.closest(".spot");
     if (!el) return;
     const r = el.getBoundingClientRect();
     el.style.setProperty("--mx", e.clientX - r.left + "px");
@@ -435,20 +419,6 @@
   }, { passive: true });
 
   if (fine && !reduced) {
-    // Profile card tilt
-    const profile = $(".profile");
-    profile.addEventListener("mousemove", (e) => {
-      if (root.classList.contains("is-loading") || root.classList.contains("is-leaving")) return;
-      const r = profile.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      profile.classList.add("tilting");
-      profile.style.transform = `perspective(1000px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
-    });
-    profile.addEventListener("mouseleave", () => {
-      profile.classList.remove("tilting");
-      profile.style.transform = "";
-    });
-
     // Hero glow follows the cursor
     const hero = $(".hero");
     hero.addEventListener("mousemove", (e) => {
@@ -539,16 +509,6 @@
       words[ri].classList.add("is-on");
     }, 2800);
   }
-
-  // Profile card: jump straight to a venture
-  $("#profileVentures").innerHTML = '<span class="profile__ventures-label">Ventures</span>' + D.ventures.map((v, i) =>
-    `<button type="button" class="pv" data-i="${i}" style="--c:${v.color}" title="Open ${esc(v.name)}"><i aria-hidden="true">${esc(v.mark)}</i><span>${esc(v.name)}</span></button>`).join("");
-  $("#profileVentures").addEventListener("click", (e) => {
-    const b = e.target.closest(".pv");
-    if (!b) return;
-    showVenture(+b.dataset.i);
-    $("#ventures").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-  });
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
